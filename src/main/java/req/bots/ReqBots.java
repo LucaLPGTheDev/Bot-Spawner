@@ -4,7 +4,6 @@ import net.citizensnpcs.api.CitizensAPI;
 import net.citizensnpcs.api.npc.MemoryNPCDataStore;
 import net.citizensnpcs.api.npc.NPC;
 import net.citizensnpcs.api.npc.NPCRegistry;
-import net.citizensnpcs.trait.Equipment;
 import net.citizensnpcs.trait.ScoreboardTrait;
 import org.bukkit.*;
 import org.bukkit.block.Block;
@@ -200,14 +199,15 @@ public class ReqBots extends JavaPlugin implements Listener {
     }
 
     private void equip(NPC npc, String team) {
-        Equipment eq = npc.getOrAddTrait(Equipment.class);
-        eq.set(Equipment.EquipmentSlot.HAND, new ItemStack(Material.IRON_SWORD));
+        if (!(npc.getEntity() instanceof Player player)) return;
+        var inventory = player.getInventory();
+        inventory.setItemInMainHand(new ItemStack(Material.IRON_SWORD));
         if (team == null) return;
         Color c = dye(chat(team));
-        eq.set(Equipment.EquipmentSlot.HELMET, leather(Material.LEATHER_HELMET, c));
-        eq.set(Equipment.EquipmentSlot.CHESTPLATE, leather(Material.LEATHER_CHESTPLATE, c));
-        eq.set(Equipment.EquipmentSlot.LEGGINGS, leather(Material.LEATHER_LEGGINGS, c));
-        eq.set(Equipment.EquipmentSlot.BOOTS, leather(Material.LEATHER_BOOTS, c));
+        inventory.setHelmet(leather(Material.LEATHER_HELMET, c));
+        inventory.setChestplate(leather(Material.LEATHER_CHESTPLATE, c));
+        inventory.setLeggings(leather(Material.LEATHER_LEGGINGS, c));
+        inventory.setBoots(leather(Material.LEATHER_BOOTS, c));
     }
 
     private void tickAll() {
