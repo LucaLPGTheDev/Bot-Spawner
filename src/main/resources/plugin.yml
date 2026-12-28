@@ -1,0 +1,13 @@
+name: ReqBots
+version: 2.0
+main: req.bots.ReqBots
+api-version: "1.21"
+depend: [Citizens]
+commands:
+  bot:
+    description: Spawn and control fake players
+    usage: /bot <spawn|fight|stop|kill|list|random|reload>
+    permission: reqbots.use
+permissions:
+  reqbots.use:
+    default: op
